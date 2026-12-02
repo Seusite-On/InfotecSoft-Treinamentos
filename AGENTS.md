@@ -1,7 +1,7 @@
 # Guia do projeto — InfotecSoft Treinamentos (leia antes de mexer)
 
 > Para IAs e desenvolvedores. Idioma do portal, mensagens e comentários: **português (Brasil)**. Nomes de código (classes, métodos, colunas): inglês.
-> No ar em **https://zenim.me** (Hostinger). Pasta no PC: `C:\InfotecSoft-Treinamentos`.
+> Portal no ar em **https://infotecsoft.zenim.me** (Hostinger). **https://zenim.me** = página de venda do produto Zenim (`landing/index.html`); links antigos de zenim.me redirecionam para o portal. Pasta no PC: `C:\InfotecSoft-Treinamentos`.
 
 ## O que é
 Portal de videoaulas dos sistemas que a InfotecSoft atende. Sistemas atuais: Fusion Web, Fusion Desktop, E-Trade, Avante, Balanças e Conhecimento fiscal (sistemas novos são criados pelo próprio portal). Os vídeos ficam no **YouTube** e tocam dentro do portal; envio de arquivo de vídeo só para conteúdo que não pode ir ao YouTube (o espaço da hospedagem é limitado).
@@ -21,24 +21,35 @@ routes/web.php    todas as rotas /api/*
 database/migrations/NNN_nome.sql  migrações numeradas (registradas na tabela de migrações)
 database/scripts/ migrate.php, seed.php, run_all.php, set_admin_password.php (CLI, senha por stdin)
 tests/api_test.php  ~190 testes de API (precisa de banco de teste); tests/smoke.php roda no servidor
-frontend/         FONTE das telas (fica só no PC: não vai para o servidor nem para o Git)
+landing/index.html  página de venda do Zenim (estática; servida por public_html/index.php quando o host é zenim.me)
+app/Core/Migrator.php  aplica migrações; Migrator::autoRun() roda as pendentes na 1ª visita após um deploy por Git
+frontend/         FONTE das telas (vai no Git — o repositório deve ser PRIVADO; o servidor nunca a expõe)
   src/            head.html, body.html, robot.html, styles.css, features.css, mobile.css, theme.css, polish.css,
                   protect.js (anti-cópia/devtools), app.js (SPA inteira), fx.js, mobile.js, theme.js, logos .png
   build.py        junta tudo em dist/infotecsoft-treinamentos.html
-  tools/minify.js minifica + ofusca → dist/app.min.html
+  tools/minify.js minifica + ofusca → dist/app.min.html (`cd frontend/tools && npm ci` na 1ª vez)
   compilar-frontend.bat  build + minify + copia para app/Views/app.html
 deploy/servidor.local.json  dados do servidor (host, porta, usuário, pastas, banco). Só no PC, no .gitignore.
-publicar-hostinger.bat/.ps1  publica tudo (ver abaixo)
+publicar-hostinger.bat/.ps1  APOSENTADO depois da mudança para o deploy por Git (ver Publicação)
 ```
 
 ## Comandos
 | O que | Como |
 |---|---|
 | Compilar as telas | `frontend\compilar-frontend.bat` (ou `python build.py` + `node tools/minify.js dist/infotecsoft-treinamentos.html dist/app.min.html` e copiar para `app/Views/app.html`) |
-| Publicar no zenim.me | `publicar-hostinger.bat` — empacota (sem frontend/, .git, deploy/, .env, storage), envia por SSH (chave `%USERPROFILE%\.ssh\zenim_deploy`), roda migrate + seed + smoke no servidor, testa `/api/state`, faz commit/push no GitHub. Log em `storage\publicar_log.txt` |
+| Publicar | `git push` na branch `main` do GitHub → a Hostinger publica sozinha nos dois sites (ver Publicação) |
 | Trocar senha do admin no servidor | `definir-senha-admin.bat` (a pessoa digita a senha; nunca automatizar) |
 | Rodar local | Laragon com MySQL ligado → `atualizar-banco.bat` → `iniciar-servidor.bat` → http://localhost:8001 |
 | Testes de API | `php tests/api_test.php http://127.0.0.1:PORTA` (banco de teste; admin local com senha `123`, limpe `storage/security/rate_limits.json` antes) |
+
+## Publicação (deploy por Git na Hostinger)
+- Repositório GitHub `Seusite-On/InfotecSoft-Treinamentos` (privado), branch `main`, ligado pelo hPanel → Avançado → Git (OAuth do GitHub, auto-deploy ligado) em DOIS sites, ambos com "Install path" vazio (o repositório inteiro vai para `public_html`):
+  - `infotecsoft.zenim.me` → o portal. `.env` e `storage/` (vídeos enviados, miniaturas, limites) ficam FORA da pasta pública: `domains/infotecsoft.zenim.me/.env` e `domains/infotecsoft.zenim.me/storage/`. O bootstrap procura o `.env` na pasta do projeto e depois na de cima; `STORAGE_PATH` no `.env` muda a pasta de dados.
+  - `zenim.me` → mesmo repositório; `public_html/index.php` vê o host `zenim.me`/`www.zenim.me` e entrega `landing/index.html` em `/`; qualquer outro caminho vai (301/308) para `https://infotecsoft.zenim.me` + o mesmo caminho, e o script da página manda `zenim.me/#/...` para o portal. Isso só liga quando o projeto está dentro de `public_html` (deploy por Git) ou com `ZENIM_LANDING=1`.
+- O `.htaccess` da raiz manda tudo para `public_html/`, então nada fora dela (código, `frontend/`, `tests/`) é servido.
+- **Migrações rodam sozinhas** na primeira visita depois do deploy (`Migrator::autoRun`, com trava; marcação em `storage/security/schema_version.txt`; falha vai para o log e tenta de novo). `AUTO_MIGRATE=0` no `.env` desliga.
+- Fluxo de uma mudança: editar → compilar o front (se mexeu) → `php tests/api_test.php` local → commit → push. Conferir `https://infotecsoft.zenim.me/api/version` (muda a cada versão do front).
+- Não usar mais o `publicar-hostinger.bat`: ele publica no formato antigo dentro de `domains/zenim.me` e desfaz a página de venda.
 
 ## Permissões (regra: TODO recurso novo ganha a sua permissão)
 Códigos em `Gate::MAP` (coluna em `user_permissions`) e na lista `ADM_PERMS`/`USR_PERMS` do `frontend/src/app.js`:
@@ -58,4 +69,4 @@ Só o administrador principal altera permissões; super usuário tem todas.
 - **Limites (RateLimiter, arquivo JSON com flock)**: várias pessoas na mesma rede → limites por IP são folgados (cadastro 100/h, login com erro 60/15 min).
 - **CSP**: scripts só de self + youtube.com/s.ytimg.com. Iframe do YouTube via IFrame API (host youtube-nocookie).
 - **Segurança**: nunca digitar/colar senhas, chaves ou tokens por automação; nunca commitar `.env`, `deploy/servidor.local.json` ou chaves. Não testar `admin/123` no site real (só funciona em localhost).
-- Depois de mudar o front: compilar → publicar. Os usuários com o portal aberto recebem o aviso "O portal foi atualizado".
+- Depois de mudar o front: compilar → testar → push. Os usuários com o portal aberto recebem o aviso "O portal foi atualizado".

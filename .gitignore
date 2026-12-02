@@ -13,3 +13,8 @@
 /deploy/servidor.local.json
 # fonte das telas (sem ofuscar): fica so no PC
 /frontend/
+
+# front-end: dependências e saída da compilação (quando a pasta frontend/ entrar no Git)
+/frontend/tools/node_modules/
+/frontend/dist/
+__pycache__/

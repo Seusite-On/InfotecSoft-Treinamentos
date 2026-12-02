@@ -24,11 +24,18 @@ if (is_file($composer)) {
     });
 }
 
-/* ---------- .env (phpdotenv se instalado; senão, leitor simples com as mesmas regras) ---------- */
-if (class_exists(\Dotenv\Dotenv::class)) {
-    \Dotenv\Dotenv::createImmutable(BASE_PATH)->safeLoad();
-} elseif (is_file(BASE_PATH . '/.env')) {
-    foreach (file(BASE_PATH . '/.env', FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES) as $line) {
+/* ---------- .env (phpdotenv se instalado; senão, leitor simples com as mesmas regras) ----------
+ * Procura primeiro na pasta do projeto e depois na pasta de cima. Na hospedagem com deploy por Git,
+ * o projeto fica dentro de public_html e o .env fica FORA dela (domains/<site>/.env), assim o Git
+ * nunca apaga nem expõe o arquivo. */
+$envDir = null;
+foreach ([BASE_PATH, dirname(BASE_PATH)] as $d) {
+    if (is_file($d . '/.env')) { $envDir = $d; break; }
+}
+if ($envDir !== null && class_exists(\Dotenv\Dotenv::class)) {
+    \Dotenv\Dotenv::createImmutable($envDir)->safeLoad();
+} elseif ($envDir !== null) {
+    foreach (file($envDir . '/.env', FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES) as $line) {
         $line = trim(preg_replace('/^\xEF\xBB\xBF/', '', $line)); // ignora BOM (arquivo salvo pelo Bloco de Notas/PowerShell)
         if ($line === '' || $line[0] === '#' || !str_contains($line, '=')) {
             continue;
@@ -41,6 +48,15 @@ if (class_exists(\Dotenv\Dotenv::class)) {
         }
     }
 }
+
+/* Pasta de dados (vídeos enviados, miniaturas, limites de acesso). STORAGE_PATH no .env manda;
+ * senão, se o .env está fora do projeto, os dados ficam ao lado dele (fora da pasta pública). */
+$storage = getenv('STORAGE_PATH') ?: '';
+if ($storage === '') {
+    $storage = ($envDir !== null && $envDir !== BASE_PATH) ? $envDir . '/storage' : BASE_PATH . '/storage';
+}
+define('STORAGE_PATH', rtrim($storage, '/\\'));
+unset($envDir, $storage);
 
 foreach (glob(__DIR__ . '/app/Helpers/*.php') as $helper) {
     require_once $helper;
@@ -80,6 +96,9 @@ set_exception_handler(static function (\Throwable $e): void {
     }
     echo json_encode(['ok' => false, 'message' => $msg], JSON_UNESCAPED_UNICODE);
 });
+
+// Depois de um deploy por Git (sem terminal), aplica as migrações pendentes na primeira visita
+\App\Core\Migrator::autoRun();
 
 $routesFile = __DIR__ . DIRECTORY_SEPARATOR . 'routes' . DIRECTORY_SEPARATOR . 'web.php';
 if (is_file($routesFile)) {

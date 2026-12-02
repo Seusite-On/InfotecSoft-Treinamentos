@@ -8,7 +8,7 @@ class RateLimiter
 
     public function __construct(?string $file = null)
     {
-        $this->file = $file ?? dirname(__DIR__, 2) . DIRECTORY_SEPARATOR . 'storage' . DIRECTORY_SEPARATOR . 'security' . DIRECTORY_SEPARATOR . 'rate_limits.json';
+        $this->file = $file ?? (defined('STORAGE_PATH') ? STORAGE_PATH : dirname(__DIR__, 2) . DIRECTORY_SEPARATOR . 'storage') . DIRECTORY_SEPARATOR . 'security' . DIRECTORY_SEPARATOR . 'rate_limits.json';
     }
 
     public function tooManyAttempts(string $key, int $maxAttempts, int $decaySeconds): bool

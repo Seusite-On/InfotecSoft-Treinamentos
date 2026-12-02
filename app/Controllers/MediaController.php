@@ -34,7 +34,7 @@ class MediaController extends Controller
         $can = Gate::allows('videos') || Gate::allows('modulos')
             || in_array((int) $l['module_id'], (new UserRepository())->moduleIds((int) Auth::id()), true);
         if (!$can) $this->deny(403);
-        $path = BASE_PATH . '/storage/videos/' . basename($l['file_path']);
+        $path = STORAGE_PATH . '/videos/' . basename($l['file_path']);
         if (!is_file($path)) $this->deny(404);
 
         session_write_close(); // não trava outras requisições enquanto o vídeo é enviado
@@ -77,7 +77,7 @@ class MediaController extends Controller
         if (!ctype_digit($id)) $this->deny(404);
         $l = (new LessonRepository())->find((int) $id);
         if (!$l || !$l['thumb_path']) $this->deny(404);
-        $path = BASE_PATH . '/storage/thumbs/' . basename($l['thumb_path']);
+        $path = STORAGE_PATH . '/thumbs/' . basename($l['thumb_path']);
         if (!is_file($path)) $this->deny(404);
         session_write_close();
         $ext = strtolower(pathinfo($path, PATHINFO_EXTENSION));

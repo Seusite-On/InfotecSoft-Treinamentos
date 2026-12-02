@@ -7,8 +7,8 @@ class MediaStorage
 {
     public const VIDEO_EXT = ['mp4' => 'video/mp4', 'm4v' => 'video/mp4', 'webm' => 'video/webm', 'mov' => 'video/quicktime', 'ogv' => 'video/ogg'];
 
-    public function videoDir(): string { return BASE_PATH . '/storage/videos'; }
-    public function thumbDir(): string { return BASE_PATH . '/storage/thumbs'; }
+    public function videoDir(): string { return STORAGE_PATH . '/videos'; }
+    public function thumbDir(): string { return STORAGE_PATH . '/thumbs'; }
 
     /** @return array{ok:bool,message?:string,path?:string,name?:string,size?:int,mime?:string} */
     public function storeVideo(array $file, int $lessonId): array

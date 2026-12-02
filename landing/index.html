@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zenim — portal de treinamentos em vídeo para sua equipe</title>
+<meta name="description" content="Organize os vídeos do YouTube por sistema e módulo, acompanhe quem assistiu, aplique provas e veja o ranking da equipe. Plano Básico a partir de R$ 18,99/mês.">
+<meta property="og:title" content="Zenim — portal de treinamentos em vídeo">
+<meta property="og:description" content="Sua equipe aprende o sistema assistindo vídeos e ganha pontos por isso.">
+<meta name="theme-color" content="#0A1F44">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%230B4FA8'/%3E%3Cstop offset='1' stop-color='%234C9BFF'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ctext x='32' y='45' font-family='Arial' font-weight='800' font-size='38' text-anchor='middle' fill='%23fff'%3EZ%3C/text%3E%3C/svg%3E">
+<script>/* links antigos do portal (zenim.me/#/aula/...) vão para o endereço novo */
+(function(){function go(){if(location.hash.indexOf('#/')===0)location.replace('https://infotecsoft.zenim.me/'+location.hash)}go();addEventListener('hashchange',go)})();</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#050F24}
+a{color:#0B4FA8;text-decoration:none}a:hover{color:#1E6FE0}
+h1,h2,h3,p{margin:0}
+@keyframes zUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes zShine{to{background-position:-200% 0}}
+@keyframes zGrid{to{background-position:0 440px}}
+@keyframes zSpin{to{transform:rotate(360deg)}}
+@keyframes zFloat{50%{transform:translate(40px,-30px)}}
+@keyframes zChip{50%{transform:translateY(-8px)}}
+@keyframes zScan{0%,100%{opacity:.2;transform:scaleX(.3)}50%{opacity:1;transform:scaleX(1)}}
+@keyframes zSweep{60%,100%{left:140%}}
+@keyframes zBar{from{width:0}}
+.z-up{animation:zUp .8s cubic-bezier(.22,.8,.24,1) both}
+.z-shine{background:linear-gradient(90deg,#6FAEFF,#CFE3FF,#6FAEFF);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:zShine 5s linear infinite}
+.z-btn{position:relative;overflow:hidden;transition:transform .2s,box-shadow .2s}.z-btn:hover{transform:translateY(-2px);box-shadow:0 10px 26px rgba(30,111,224,.45)}
+.z-btn::before{content:"";position:absolute;top:0;left:-100%;width:60%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.3),transparent);transform:skewX(-20deg);animation:zSweep 3.2s ease-in-out infinite}
+.z-card{transition:transform .25s cubic-bezier(.34,1.56,.64,1),box-shadow .25s,border-color .25s}.z-card:hover{transform:translateY(-4px);box-shadow:0 14px 32px rgba(10,31,68,.14);border-color:#9EC2F5!important}
+.z-chip{animation:zUp .7s both,zChip 7s ease-in-out infinite}.z-chip::after{content:"";position:absolute;left:12px;right:12px;bottom:-1px;height:1px;background:linear-gradient(90deg,transparent,#4C9BFF,transparent);animation:zScan 3s ease-in-out infinite}
+.z-reveal{animation:zUp linear both;animation-timeline:view();animation-range:entry 0% cover 28%}
+@media(max-width:720px){.z-hide-sm{display:none!important}.z-h1{font-size:38px!important}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div style="font-family: Inter, system-ui, sans-serif; color: #334155; background: #F1F4F8; min-height: 100vh">
+
+<!-- HERO com topo -->
+<section id="inicio" style="position: relative; overflow: hidden; color: #fff; background: radial-gradient(900px 520px at 12% 10%, #123A7A 0%, transparent 60%), radial-gradient(700px 480px at 95% 95%, #0B4FA8 0%, transparent 55%), linear-gradient(140deg, #050F24, #0A1F44 50%, #0C2A5C)">
+<div aria-hidden="true" style="position: absolute; inset: -50%; background-image: linear-gradient(rgba(120,170,255,.07) 1px, transparent 1px), linear-gradient(90deg, rgba(120,170,255,.07) 1px, transparent 1px); background-size: 44px 44px; transform: perspective(600px) rotateX(58deg); animation: zGrid 12s linear infinite; -webkit-mask-image: radial-gradient(circle at 50% 40%, #000 20%, transparent 70%); mask-image: radial-gradient(circle at 50% 40%, #000 20%, transparent 70%)"></div>
+<div aria-hidden="true" style="position: absolute; width: 380px; height: 380px; border-radius: 50%; border: 1px solid rgba(140,190,255,.2); top: 90px; right: -120px; animation: zSpin 30s linear infinite"><span style="position: absolute; width: 10px; height: 10px; border-radius: 50%; background: #4C9BFF; top: -5px; left: 50%; box-shadow: 0 0 16px 4px rgba(76,155,255,.7)"></span></div>
+<div aria-hidden="true" style="position: absolute; width: 560px; height: 560px; border-radius: 50%; border: 1px dashed rgba(140,190,255,.14); top: 0; right: -220px; animation: zSpin 50s linear infinite reverse"></div>
+<div aria-hidden="true" style="position: absolute; width: 280px; height: 280px; border-radius: 50%; background: radial-gradient(circle, #1E6FE0 0, transparent 70%); bottom: 6%; left: 8%; filter: blur(34px); animation: zFloat 9s ease-in-out infinite"></div>
+
+<header style="position: relative; max-width: 1180px; margin: 0 auto; padding: 20px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
+<a href="#inicio" class="z-up" style="display: flex; align-items: center; gap: 10px; color: #fff">
+<span style="width: 36px; height: 36px; border-radius: 10px; background: linear-gradient(135deg, #0B4FA8, #4C9BFF); box-shadow: 0 0 18px rgba(76,155,255,.45); display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 19px">Z</span>
+<span style="font-weight: 800; font-size: 22px; letter-spacing: -0.02em">Zenim</span>
+</a>
+<nav style="display: flex; flex-wrap: wrap; align-items: center; gap: 24px; font-size: 15px; font-weight: 500">
+<a href="#recursos" class="z-hide-sm" style="color: rgba(220,232,255,.78)">Recursos</a>
+<a href="#como" class="z-hide-sm" style="color: rgba(220,232,255,.78)">Como funciona</a>
+<a href="#planos" class="z-hide-sm" style="color: rgba(220,232,255,.78)">Planos</a>
+<a href="https://infotecsoft.zenim.me/" class="z-hide-sm" style="color: rgba(220,232,255,.78)">Já sou cliente</a>
+<a href="#contato" style="color: #fff; border: 1px solid rgba(140,190,255,.35); background: rgba(10,31,68,.45); padding: 10px 18px; border-radius: 10px; font-weight: 600">Falar com a gente</a>
+</nav>
+</header>
+
+<div style="position: relative; max-width: 1180px; margin: 0 auto; padding: 40px 24px 100px; display: flex; flex-wrap: wrap; align-items: center; gap: 56px">
+<div style="flex: 1 1 440px; min-width: 0; display: flex; flex-direction: column; gap: 22px">
+<span class="z-up" style="align-self: flex-start; font-size: 13px; font-weight: 600; color: #9CD0FF; border: 1px solid rgba(140,190,255,.28); background: rgba(10,31,68,.45); border-radius: 99px; padding: 7px 13px; display: flex; align-items: center; gap: 8px"><span style="width: 8px; height: 8px; border-radius: 50%; background: #22C55E; box-shadow: 0 0 10px #22C55E"></span>Portal de treinamentos em vídeo</span>
+<h1 class="z-up z-h1" style="font-size: 52px; line-height: 1.08; letter-spacing: -0.03em; font-weight: 800; animation-delay: .12s">Sua equipe aprende o sistema assistindo vídeos — <span class="z-shine">e ganha pontos por isso.</span></h1>
+<p class="z-up" style="font-size: 18px; line-height: 1.6; color: rgba(220,232,255,.75); max-width: 540px; animation-delay: .24s">Organize os vídeos do YouTube por sistema e módulo, acompanhe quem assistiu, aplique provas e veja o ranking da equipe. Tudo num portal próprio, no computador e no celular.</p>
+<div class="z-up" style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: 4px; animation-delay: .36s">
+<a href="#planos" class="z-btn" style="background: linear-gradient(135deg, #0F2D5C, #0B4FA8 55%, #1E6FE0); color: #fff; font-weight: 700; padding: 16px 24px; border-radius: 10px; font-size: 16px; box-shadow: 0 4px 14px rgba(11,79,168,.4)">Ver plano Básico — R$ 18,99/mês</a>
+<a href="#recursos" style="color: #fff; border: 1px solid rgba(140,190,255,.3); background: rgba(10,31,68,.35); padding: 16px 24px; border-radius: 10px; font-size: 16px; font-weight: 600">Conhecer os recursos</a>
+</div>
+<div class="z-up" style="display: flex; align-self: flex-start; border: 1px solid rgba(140,190,255,.16); background: rgba(10,31,68,.35); backdrop-filter: blur(6px); border-radius: 10px; animation-delay: .48s">
+<div style="padding: 12px 20px"><b style="display: block; font-size: 20px; font-weight: 800">YouTube</b><small style="color: rgba(220,232,255,.6); font-size: 11px; text-transform: uppercase; letter-spacing: .06em; font-weight: 600">sem gastar armazenamento</small></div>
+<div style="padding: 12px 20px; border-left: 1px solid rgba(140,190,255,.14)"><b style="display: block; font-size: 20px; font-weight: 800">0 instalação</b><small style="color: rgba(220,232,255,.6); font-size: 11px; text-transform: uppercase; letter-spacing: .06em; font-weight: 600">abre no navegador</small></div>
+</div>
+</div>
+
+<!-- mock do portal + chips -->
+<div class="z-up" style="flex: 1 1 480px; min-width: 0; position: relative; animation-delay: .3s">
+<div style="background: #fff; border-radius: 14px; overflow: hidden; box-shadow: 0 30px 80px rgba(0,0,0,.45), 0 0 0 1px rgba(140,190,255,.2); color: #0B1626">
+<div style="background: #0A1F44; padding: 10px 14px; display: flex; align-items: center; gap: 7px">
+<span style="width: 10px; height: 10px; border-radius: 50%; background: #2A4470"></span><span style="width: 10px; height: 10px; border-radius: 50%; background: #2A4470"></span><span style="width: 10px; height: 10px; border-radius: 50%; background: #2A4470"></span>
+<span style="margin-left: 10px; font-size: 12px; color: #9CD0FF; background: #06142E; padding: 4px 12px; border-radius: 6px">suaempresa.zenim.me</span>
+</div>
+<div style="padding: 20px; display: flex; flex-direction: column; gap: 14px; background: #F7F9FC">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 10px">
+<b style="font-size: 16px; font-weight: 800">Continue de onde parou</b>
+<span style="background: #FFF3C4; color: #7A5300; font-weight: 700; font-size: 13px; padding: 5px 11px; border-radius: 99px">★ 240 pontos</span>
+</div>
+<div style="display: flex; gap: 14px; align-items: center; background: #fff; border: 1px solid #DCE3EC; border-radius: 10px; padding: 12px">
+<div style="width: 120px; height: 68px; border-radius: 8px; background: linear-gradient(135deg, #0A1F44, #0B4FA8); flex-shrink: 0; display: flex; align-items: center; justify-content: center">
+<svg width="26" height="26" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+</div>
+<div style="min-width: 0; display: flex; flex-direction: column; gap: 6px; flex: 1">
+<b style="font-size: 14px">Emissão de NF-e passo a passo</b>
+<span style="font-size: 12px; color: #64748B">Módulo Faturamento · Aula 3 de 8</span>
+<div style="height: 6px; background: #E9F0FA; border-radius: 99px"><div style="width: 62%; height: 6px; background: linear-gradient(90deg, #0B4FA8, #4C9BFF); border-radius: 99px; animation: zBar 1.4s .8s cubic-bezier(.22,.8,.24,1) both"></div></div>
+</div>
+</div>
+<b style="font-size: 14px; font-weight: 800; margin-top: 4px">Ranking da equipe</b>
+<div style="display: flex; flex-direction: column; gap: 8px; font-size: 14px">
+<div style="display: flex; align-items: center; gap: 10px"><span style="width: 24px; font-weight: 800; color: #B7791F">1º</span><span style="flex: 1">Ana — Suporte</span><b>410</b></div>
+<div style="display: flex; align-items: center; gap: 10px"><span style="width: 24px; font-weight: 800; color: #64748B">2º</span><span style="flex: 1">Bruno — Comercial</span><b>355</b></div>
+<div style="display: flex; align-items: center; gap: 10px"><span style="width: 24px; font-weight: 800; color: #9C4221">3º</span><span style="flex: 1">Carla — Implantação</span><b>290</b></div>
+</div>
+</div>
+</div>
+<div class="z-chip z-hide-sm" style="position: absolute; top: -22px; left: -34px; display: flex; align-items: center; gap: 9px; padding: 8px 12px 8px 9px; border-radius: 9px; background: rgba(10,31,68,.75); border: 1px solid rgba(140,190,255,.25); backdrop-filter: blur(8px); font-size: 12px; font-weight: 600; color: #E3EEFF; box-shadow: 0 10px 26px rgba(0,0,0,.3); animation-delay: .9s, 0s"><span style="width: 26px; height: 26px; border-radius: 7px; display: flex; align-items: center; justify-content: center; background: rgba(34,197,94,.2); color: #6EE7A0; font-weight: 800">+10</span><span>Aula concluída<small style="display: block; font-weight: 500; color: rgba(200,220,255,.6); font-size: 10.5px">pontos somados agora</small></span></div>
+<div class="z-chip z-hide-sm" style="position: absolute; bottom: -4px; right: -30px; display: flex; align-items: center; gap: 9px; padding: 8px 12px 8px 9px; border-radius: 9px; background: rgba(10,31,68,.75); border: 1px solid rgba(140,190,255,.25); backdrop-filter: blur(8px); font-size: 12px; font-weight: 600; color: #E3EEFF; box-shadow: 0 10px 26px rgba(0,0,0,.3); animation-delay: 1.2s, 1.5s"><span style="width: 26px; height: 26px; border-radius: 7px; display: flex; align-items: center; justify-content: center; background: rgba(30,111,224,.3); color: #9CD0FF"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg></span><span>Vídeo novo publicado<small style="display: block; font-weight: 500; color: rgba(200,220,255,.6); font-size: 10.5px">Módulo Estoque</small></span></div>
+<p style="font-size: 12px; color: rgba(200,220,255,.55); margin-top: 14px; text-align: center">Ilustração da tela inicial. Nomes e números de exemplo.</p>
+</div>
+</div>
+</section>
+
+<!-- RECURSOS -->
+<section id="recursos" style="padding: 88px 24px">
+<div style="max-width: 1180px; margin: 0 auto; display: flex; flex-direction: column; gap: 40px">
+<div class="z-reveal" style="display: flex; flex-direction: column; gap: 12px; max-width: 680px">
+<span style="font-size: 13px; font-weight: 700; color: #1E6FE0; text-transform: uppercase; letter-spacing: .08em">Recursos</span>
+<h2 style="font-size: 38px; letter-spacing: -0.025em; font-weight: 800; color: #0B1626">Tudo o que o treinamento da sua equipe precisa</h2>
+<p style="font-size: 17px; line-height: 1.6; color: #64748B">Recursos que já funcionam hoje no portal em uso.</p>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px">
+<div class="z-card z-reveal" style="background: #fff; border: 1px solid #DCE3EC; border-radius: 12px; padding: 22px; display: flex; flex-direction: column; gap: 10px; box-shadow: 0 1px 2px rgba(11,22,38,.06)">
+<span style="width: 42px; height: 42px; border-radius: 10px; background: linear-gradient(135deg, #E9F0FA, #D6E6FB); color: #0B4FA8; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 15px">01</span>
+<h3 style="font-size: 18px; font-weight: 700; color: #0B1626">Vídeos organizados</h3>
+<p style="font-size: 15px; line-height: 1.55; color: #64748B">Cole o link do YouTube e o vídeo entra no sistema e módulo certos, com título, duração e data de publicação.</p>
+</div>
+<div class="z-card z-reveal" style="background: #fff; border: 1px solid #DCE3EC; border-radius: 12px; padding: 22px; display: flex; flex-direction: column; gap: 10px; box-shadow: 0 1px 2px rgba(11,22,38,.06)">
+<span style="width: 42px; height: 42px; border-radius: 10px; background: linear-gradient(135deg, #E9F0FA, #D6E6FB); color: #0B4FA8; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 15px">02</span>
+<h3 style="font-size: 18px; font-weight: 700; color: #0B1626">Pontos e ranking</h3>
+<p style="font-size: 15px; line-height: 1.55; color: #64748B">Cada vídeo assistido até o fim vale pontos. A equipe vê o próprio progresso e o ranking.</p>
+</div>
+<div class="z-card z-reveal" style="background: #fff; border: 1px solid #DCE3EC; border-radius: 12px; padding: 22px; display: flex; flex-direction: column; gap: 10px; box-shadow: 0 1px 2px rgba(11,22,38,.06)">
+<span style="width: 42px; height: 42px; border-radius: 10px; background: linear-gradient(135deg, #E9F0FA, #D6E6FB); color: #0B4FA8; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 15px">03</span>
+<h3 style="font-size: 18px; font-weight: 700; color: #0B1626">Provas por módulo</h3>
+<p style="font-size: 15px; line-height: 1.55; color: #64748B">Monte perguntas de múltipla escolha, defina a nota mínima e os pontos de quem for aprovado.</p>
+</div>
+<div class="z-card z-reveal" style="background: #fff; border: 1px solid #DCE3EC; border-radius: 12px; padding: 22px; display: flex; flex-direction: column; gap: 10px; box-shadow: 0 1px 2px rgba(11,22,38,.06)">
+<span style="width: 42px; height: 42px; border-radius: 10px; background: linear-gradient(135deg, #E9F0FA, #D6E6FB); color: #0B4FA8; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 15px">04</span>
+<h3 style="font-size: 18px; font-weight: 700; color: #0B1626">Onde cada um parou</h3>
+<p style="font-size: 15px; line-height: 1.55; color: #64748B">A tela inicial mostra a última aula aberta e o progresso de cada módulo.</p>
+</div>
+<div class="z-card z-reveal" style="background: #fff; border: 1px solid #DCE3EC; border-radius: 12px; padding: 22px; display: flex; flex-direction: column; gap: 10px; box-shadow: 0 1px 2px rgba(11,22,38,.06)">
+<span style="width: 42px; height: 42px; border-radius: 10px; background: linear-gradient(135deg, #E9F0FA, #D6E6FB); color: #0B4FA8; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 15px">05</span>
+<h3 style="font-size: 18px; font-weight: 700; color: #0B1626">Anotações por aula</h3>
+<p style="font-size: 15px; line-height: 1.55; color: #64748B">Cada pessoa anota o que quiser no vídeo, marcando o minuto. Só ela vê.</p>
+</div>
+<div class="z-card z-reveal" style="background: #fff; border: 1px solid #DCE3EC; border-radius: 12px; padding: 22px; display: flex; flex-direction: column; gap: 10px; box-shadow: 0 1px 2px rgba(11,22,38,.06)">
+<span style="width: 42px; height: 42px; border-radius: 10px; background: linear-gradient(135deg, #E9F0FA, #D6E6FB); color: #0B4FA8; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 15px">06</span>
+<h3 style="font-size: 18px; font-weight: 700; color: #0B1626">Aviso de vídeo novo</h3>
+<p style="font-size: 15px; line-height: 1.55; color: #64748B">Quem tem acesso ao módulo é avisado quando um vídeo novo é publicado.</p>
+</div>
+<div class="z-card z-reveal" style="background: #fff; border: 1px solid #DCE3EC; border-radius: 12px; padding: 22px; display: flex; flex-direction: column; gap: 10px; box-shadow: 0 1px 2px rgba(11,22,38,.06)">
+<span style="width: 42px; height: 42px; border-radius: 10px; background: linear-gradient(135deg, #E9F0FA, #D6E6FB); color: #0B4FA8; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 15px">07</span>
+<h3 style="font-size: 18px; font-weight: 700; color: #0B1626">Relatórios</h3>
+<p style="font-size: 15px; line-height: 1.55; color: #64748B">Pontos por período, por pessoa e por sistema, com extrato e exportação para planilha.</p>
+</div>
+<div class="z-card z-reveal" style="background: #fff; border: 1px solid #DCE3EC; border-radius: 12px; padding: 22px; display: flex; flex-direction: column; gap: 10px; box-shadow: 0 1px 2px rgba(11,22,38,.06)">
+<span style="width: 42px; height: 42px; border-radius: 10px; background: linear-gradient(135deg, #E9F0FA, #D6E6FB); color: #0B4FA8; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 15px">08</span>
+<h3 style="font-size: 18px; font-weight: 700; color: #0B1626">Permissões sob medida</h3>
+<p style="font-size: 15px; line-height: 1.55; color: #64748B">Escolha o que cada usuário pode ver e fazer, ou marque como super usuário.</p>
+</div>
+<div class="z-card z-reveal" style="background: #fff; border: 1px solid #DCE3EC; border-radius: 12px; padding: 22px; display: flex; flex-direction: column; gap: 10px; box-shadow: 0 1px 2px rgba(11,22,38,.06)">
+<span style="width: 42px; height: 42px; border-radius: 10px; background: linear-gradient(135deg, #E9F0FA, #D6E6FB); color: #0B4FA8; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 15px">09</span>
+<h3 style="font-size: 18px; font-weight: 700; color: #0B1626">Feito para o celular</h3>
+<p style="font-size: 15px; line-height: 1.55; color: #64748B">Assistir, anotar, aprovar cadastros e ver relatórios funcionam bem na tela pequena.</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- COMO FUNCIONA -->
+<section id="como" style="padding: 88px 24px; background: #fff; border-top: 1px solid #DCE3EC; border-bottom: 1px solid #DCE3EC">
+<div style="max-width: 1180px; margin: 0 auto; display: flex; flex-direction: column; gap: 40px">
+<h2 class="z-reveal" style="font-size: 38px; letter-spacing: -0.025em; font-weight: 800; color: #0B1626">Como funciona</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px">
+<div class="z-card z-reveal" style="display: flex; flex-direction: column; gap: 10px; padding: 24px; border-radius: 12px; border: 1px solid #DCE3EC; background: #F7F9FC"><span style="width: 44px; height: 44px; border-radius: 50%; background: linear-gradient(135deg, #0A1F44, #1E6FE0); color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 18px; box-shadow: 0 0 0 6px #E9F0FA">1</span><h3 style="font-size: 20px; font-weight: 700; color: #0B1626">Você recebe seu portal</h3><p style="font-size: 15px; line-height: 1.6; color: #64748B">Um endereço próprio, como suaempresa.zenim.me, com seu acesso de administrador.</p></div>
+<div class="z-card z-reveal" style="display: flex; flex-direction: column; gap: 10px; padding: 24px; border-radius: 12px; border: 1px solid #DCE3EC; background: #F7F9FC"><span style="width: 44px; height: 44px; border-radius: 50%; background: linear-gradient(135deg, #0A1F44, #1E6FE0); color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 18px; box-shadow: 0 0 0 6px #E9F0FA">2</span><h3 style="font-size: 20px; font-weight: 700; color: #0B1626">Cadastra seus vídeos</h3><p style="font-size: 15px; line-height: 1.6; color: #64748B">Cola o link do YouTube, escolhe o sistema e o módulo. Título, duração e data vêm sozinhos.</p></div>
+<div class="z-card z-reveal" style="display: flex; flex-direction: column; gap: 10px; padding: 24px; border-radius: 12px; border: 1px solid #DCE3EC; background: #F7F9FC"><span style="width: 44px; height: 44px; border-radius: 50%; background: linear-gradient(135deg, #0A1F44, #1E6FE0); color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 18px; box-shadow: 0 0 0 6px #E9F0FA">3</span><h3 style="font-size: 20px; font-weight: 700; color: #0B1626">Libera para a equipe</h3><p style="font-size: 15px; line-height: 1.6; color: #64748B">Cada pessoa se cadastra, você aprova e escolhe o que ela pode ver. Depois é só acompanhar o relatório.</p></div>
+</div>
+</div>
+</section>
+
+<!-- PLANOS -->
+<section id="planos" style="padding: 88px 24px">
+<div style="max-width: 1180px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; gap: 28px">
+<h2 class="z-reveal" style="font-size: 38px; letter-spacing: -0.025em; font-weight: 800; color: #0B1626; text-align: center">Plano simples, sem surpresa</h2>
+<div style="display: flex; background: #E9F0FA; border: 1px solid #DCE3EC; border-radius: 12px; padding: 5px; gap: 4px">
+<button type="button" id="z-m" aria-pressed="true" style="border: 0; cursor: pointer; font-family: Inter, sans-serif; font-weight: 700; font-size: 15px; padding: 12px 20px; border-radius: 9px; min-height: 44px; transition: background .25s, color .25s; background: #0A1F44; color: #ffffff">Mensal</button>
+<button type="button" id="z-a" aria-pressed="false" style="border: 0; cursor: pointer; font-family: Inter, sans-serif; font-weight: 700; font-size: 15px; padding: 12px 20px; border-radius: 9px; min-height: 44px; transition: background .25s, color .25s; background: transparent; color: #334155">Anual · economize 57%</button>
+</div>
+<div class="z-reveal" style="width: 100%; max-width: 460px; position: relative; overflow: hidden; color: #fff; border-radius: 18px; padding: 32px; display: flex; flex-direction: column; gap: 18px; box-sizing: border-box; background: radial-gradient(500px 300px at 100% 0%, #0B4FA8 0%, transparent 60%), linear-gradient(140deg, #050F24, #0A1F44 55%, #0C2A5C); box-shadow: 0 24px 60px rgba(10,31,68,.35), 0 0 0 1px rgba(140,190,255,.22)">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 10px">
+<h3 style="font-size: 22px; font-weight: 800">Básico</h3>
+<span id="z-best" hidden style="background: rgba(34,197,94,.18); color: #6EE7A0; border: 1px solid rgba(110,231,160,.35); font-size: 12px; font-weight: 700; padding: 5px 10px; border-radius: 99px">Melhor preço</span>
+</div>
+<div style="display: flex; align-items: baseline; gap: 8px">
+<span class="z-shine" style="font-size: 54px; font-weight: 800; letter-spacing: -0.03em" id="z-preco">R$ 18,99</span>
+<span style="font-size: 16px; color: rgba(220,232,255,.7)" id="z-per">/mês</span>
+</div>
+<p style="font-size: 14px; color: rgba(220,232,255,.7); min-height: 20px" id="z-det"></p>
+<div style="display: flex; flex-direction: column; gap: 10px; font-size: 15px; color: #DCE6F5">
+<div id="z-incl" style="display: contents"></div><template id="z-item"><div style="display: flex; gap: 10px; align-items: flex-start"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#4C9BFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0; margin-top: 2px"><path d="M5 12l5 5 9-10"/></svg><span></span></div></template>
+</div>
+<a href="#contato" class="z-btn" style="background: linear-gradient(135deg, #0B4FA8, #1E6FE0); color: #fff; font-weight: 700; text-align: center; padding: 16px; border-radius: 10px; font-size: 16px; margin-top: 6px; box-shadow: 0 4px 14px rgba(30,111,224,.45)">Quero o plano Básico</a>
+<p style="font-size: 12.5px; line-height: 1.5; color: rgba(200,220,255,.6); text-align: center" id="z-reemb"></p>
+</div>
+</div>
+</section>
+
+<!-- PERGUNTAS -->
+<section style="padding: 0 24px 88px">
+<div style="max-width: 820px; margin: 0 auto; display: flex; flex-direction: column; gap: 14px">
+<h2 class="z-reveal" style="font-size: 32px; letter-spacing: -0.025em; font-weight: 800; color: #0B1626; margin-bottom: 8px">Perguntas frequentes</h2>
+<div class="z-card z-reveal" style="background: #fff; border: 1px solid #DCE3EC; border-radius: 12px; padding: 20px 22px"><h3 style="font-size: 17px; font-weight: 700; color: #0B1626; margin-bottom: 6px">Preciso pagar para guardar os vídeos?</h3><p style="font-size: 15px; line-height: 1.6; color: #64748B">Não. Os vídeos ficam no YouTube (podem ser "não listados") e o portal só organiza e acompanha quem assistiu.</p></div>
+<div class="z-card z-reveal" style="background: #fff; border: 1px solid #DCE3EC; border-radius: 12px; padding: 20px 22px"><h3 style="font-size: 17px; font-weight: 700; color: #0B1626; margin-bottom: 6px">Funciona no celular?</h3><p style="font-size: 15px; line-height: 1.6; color: #64748B">Sim. O portal foi ajustado para celular, tanto para quem assiste quanto para o administrador.</p></div>
+<div class="z-card z-reveal" style="background: #fff; border: 1px solid #DCE3EC; border-radius: 12px; padding: 20px 22px"><h3 style="font-size: 17px; font-weight: 700; color: #0B1626; margin-bottom: 6px">Quantos usuários posso ter?</h3><p style="font-size: 15px; line-height: 1.6; color: #64748B">No plano mensal, até 12 usuários. No plano anual, usuários ilimitados.</p></div>
+<div class="z-card z-reveal" style="background: #fff; border: 1px solid #DCE3EC; border-radius: 12px; padding: 20px 22px"><h3 style="font-size: 17px; font-weight: 700; color: #0B1626; margin-bottom: 6px">Posso cancelar quando quiser?</h3><p style="font-size: 15px; line-height: 1.6; color: #64748B">Sim, a qualquer momento. No plano mensal, o reembolso só acontece se o cancelamento for feito em até 2 dias após a contratação e o portal não tiver sido usado; depois disso, cancela sem reembolso. No plano anual, você tem até 30 dias após a contratação para cancelar com reembolso.</p></div>
+</div>
+</section>
+
+<!-- CONTATO -->
+<section id="contato" style="position: relative; overflow: hidden; color: #fff; padding: 80px 24px; background: radial-gradient(700px 400px at 90% 100%, #0B4FA8 0%, transparent 60%), linear-gradient(140deg, #050F24, #0A1F44 55%, #0C2A5C)">
+<div aria-hidden="true" style="position: absolute; width: 240px; height: 240px; border-radius: 50%; background: radial-gradient(circle, #1E6FE0 0, transparent 70%); top: -40px; left: 10%; filter: blur(34px); animation: zFloat 9s ease-in-out infinite"></div>
+<div style="position: relative; max-width: 1180px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 28px">
+<div class="z-reveal" style="display: flex; flex-direction: column; gap: 10px; max-width: 600px">
+<h2 style="font-size: 36px; letter-spacing: -0.025em; font-weight: 800">Quer ver o portal <span class="z-shine">funcionando?</span></h2>
+<p style="font-size: 17px; line-height: 1.6; color: rgba(220,232,255,.75)">Fale com a gente e receba um acesso de demonstração.</p>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 12px">
+<a href="https://wa.me/5564992738032?text=Ol%C3%A1!%20Quero%20conhecer%20o%20Zenim." target="_blank" rel="noopener" class="z-btn" style="display: flex; align-items: center; gap: 9px; background: linear-gradient(135deg, #0F2D5C, #0B4FA8 55%, #1E6FE0); color: #fff; font-weight: 700; padding: 16px 24px; border-radius: 10px; box-shadow: 0 4px 14px rgba(11,79,168,.4)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 21l2.1-5.4A8.4 8.4 0 1 1 21 11.5z"/></svg>WhatsApp (64) 99273-8032</a>
+<a href="mailto:raulvale775@gmail.com?subject=Quero%20conhecer%20o%20Zenim" style="display: flex; align-items: center; gap: 9px; color: #fff; border: 1px solid rgba(140,190,255,.3); background: rgba(10,31,68,.35); padding: 16px 24px; border-radius: 10px; font-weight: 600"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>raulvale775@gmail.com</a>
+</div>
+</div>
+</section>
+<footer style="background: #050F24; color: rgba(200,220,255,.55); font-size: 13px; padding: 22px 24px; border-top: 1px solid rgba(140,190,255,.12)">
+<div style="max-width: 1180px; margin: 0 auto; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px"><span>© 2026 Zenim</span><a href="https://infotecsoft.zenim.me/" style="color: rgba(200,220,255,.75)">Já sou cliente — entrar no portal</a></div>
+</footer>
+</div>
+<script>
+(function(){
+var P={m:{p:'R$ 18,99',per:'/mês',d:'Cobrado todo mês. No anual sai por R$ 98,99.',r:'Cancele quando quiser. Reembolso só em até 2 dias, se o portal não tiver sido usado.',u:'Até 12 usuários (no anual são ilimitados)'},
+a:{p:'R$ 98,99',per:'/ano',d:'Equivale a R$ 8,25 por mês. Pagamento único por 12 meses.',r:'Cancele quando quiser. Reembolso em até 30 dias após a contratação.',u:'Usuários ilimitados'}};
+var L=['Portal próprio em suaempresa.zenim.me','Vídeos do YouTube organizados por sistema e módulo','Pontos, ranking e provas por módulo','Anotações pessoais em cada aula','Relatórios por período, usuário e sistema (CSV)','Permissões por usuário e aprovação de cadastros','Funciona no computador e no celular'];
+var $=function(i){return document.getElementById(i)};
+function set(k){var v=P[k],an=k==='a';$('z-preco').textContent=v.p;$('z-per').textContent=v.per;$('z-det').textContent=v.d;$('z-reemb').textContent=v.r;$('z-best').hidden=!an;
+[['z-m',!an],['z-a',an]].forEach(function(b){var e=$(b[0]);e.style.background=b[1]?'#0A1F44':'transparent';e.style.color=b[1]?'#ffffff':'#334155';e.setAttribute('aria-pressed',b[1])});
+var box=$('z-incl'),t=$('z-item');box.textContent='';[v.u].concat(L).forEach(function(x){var n=t.content.firstElementChild.cloneNode(true);n.querySelector('span').textContent=x;box.appendChild(n)});}
+$('z-m').onclick=function(){set('m')};$('z-a').onclick=function(){set('a')};set('m');
+})();
+</script>
+</body>
+</html>

@@ -17,6 +17,6 @@ foreach (['systems', 'modules', 'lessons', 'users', 'user_permissions', 'user_mo
     $check("Tabela $t", DB::select("SHOW TABLES LIKE '$t'") !== []);
 }
 $check('Administrador cadastrado', (bool) DB::table('users')->where('role', 'admin')->first());
-$check('Pasta storage/videos gravável', is_writable(BASE_PATH . '/storage/videos'));
+$check('Pasta storage/videos gravável', is_writable(STORAGE_PATH . '/videos'));
 $check('Limite de upload (' . ini_get('upload_max_filesize') . ')', true);
 exit($fail ? 1 : 0);

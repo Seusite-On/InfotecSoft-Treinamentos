@@ -347,7 +347,9 @@ check('Admin exclui a sugestão', $c === 200, "HTTP $c");
 
 /* ---------------- 9b. Pontuação e relatório ---------------- */
 echo "\n9b) Pontuação por vídeo e relatório\n";
-$env = parse_ini_file(__DIR__ . '/../.env');
+$root = dirname(__DIR__);
+$envFile = is_file("$root/.env") ? "$root/.env" : dirname($root) . '/.env'; // deploy por Git: .env fora do projeto
+$env = parse_ini_file($envFile);
 $pdo = new PDO("mysql:host={$env['DB_HOST']};port={$env['DB_PORT']};dbname={$env['DB_DATABASE']}", $env['DB_USERNAME'], $env['DB_PASSWORD']);
 date_default_timezone_set('America/Sao_Paulo');
 $pdo->exec("SET time_zone = '" . date('P') . "'");
@@ -640,7 +642,7 @@ for ($i = 0; $i < 8; $i++) {
     if ($last === 201) $ok++;
 }
 check('8 cadastros seguidos da mesma rede (escritório) são aceitos', $ok === 8, "$ok de 8");
-$rlf = __DIR__ . '/../storage/security/rate_limits.json';
+$rlf = (($env['STORAGE_PATH'] ?? '') ?: (dirname($envFile) === $root ? "$root/storage" : dirname($envFile) . '/storage')) . '/security/rate_limits.json';
 $rl = is_file($rlf) ? (json_decode((string) file_get_contents($rlf), true) ?: []) : [];
 $rl['register:' . hash('sha256', '127.0.0.1')] = ['attempts' => 100, 'expires_at' => time() + 3600];
 file_put_contents($rlf, json_encode($rl));
