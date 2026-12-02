@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Entrar — Zenim</title>
+<meta name="description" content="Acesse o portal de treinamentos da sua empresa.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0A1F44">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%230B4FA8'/%3E%3Cstop offset='1' stop-color='%234C9BFF'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ctext x='32' y='45' font-family='Arial' font-weight='800' font-size='38' text-anchor='middle' fill='%23fff'%3EZ%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{font-family:Inter,system-ui,sans-serif;color:#fff;background:radial-gradient(900px 520px at 12% 10%,#123A7A 0%,transparent 60%),radial-gradient(700px 480px at 95% 95%,#0B4FA8 0%,transparent 55%),linear-gradient(140deg,#050F24,#0A1F44 50%,#0C2A5C);background-attachment:fixed;overflow-x:hidden}
+a{color:#9CD0FF;text-decoration:none}a:hover{color:#CFE3FF}
+h1,p{margin:0}
+@keyframes zUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes zShine{to{background-position:-200% 0}}
+@keyframes zGrid{to{background-position:0 440px}}
+@keyframes zSpin{to{transform:rotate(360deg)}}
+@keyframes zFloat{50%{transform:translate(40px,-30px)}}
+@keyframes zSweep{60%,100%{left:140%}}
+@keyframes zShake{20%,60%{transform:translateX(-7px)}40%,80%{transform:translateX(7px)}}
+.bg{position:fixed;inset:0;overflow:hidden;pointer-events:none}
+.grid{position:absolute;inset:-50%;background-image:linear-gradient(rgba(120,170,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(120,170,255,.07) 1px,transparent 1px);background-size:44px 44px;transform:perspective(600px) rotateX(58deg);animation:zGrid 12s linear infinite;-webkit-mask-image:radial-gradient(circle at 50% 40%,#000 20%,transparent 70%);mask-image:radial-gradient(circle at 50% 40%,#000 20%,transparent 70%)}
+.o1{position:absolute;width:380px;height:380px;border-radius:50%;border:1px solid rgba(140,190,255,.2);top:12%;right:-120px;animation:zSpin 30s linear infinite}
+.o1 i{position:absolute;width:10px;height:10px;border-radius:50%;background:#4C9BFF;top:-5px;left:50%;box-shadow:0 0 16px 4px rgba(76,155,255,.7)}
+.o2{position:absolute;width:560px;height:560px;border-radius:50%;border:1px dashed rgba(140,190,255,.14);top:2%;right:-220px;animation:zSpin 50s linear infinite reverse}
+.o3{position:absolute;width:280px;height:280px;border-radius:50%;background:radial-gradient(circle,#1E6FE0 0,transparent 70%);bottom:6%;left:8%;filter:blur(34px);animation:zFloat 9s ease-in-out infinite}
+.page{position:relative;min-height:100%;display:flex;flex-direction:column}
+header{max-width:1180px;width:100%;margin:0 auto;padding:20px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{display:flex;align-items:center;gap:10px;color:#fff}
+.brand b{width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,#0B4FA8,#4C9BFF);box-shadow:0 0 18px rgba(76,155,255,.45);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:19px}
+.brand span{font-weight:800;font-size:22px;letter-spacing:-.02em}
+.back{color:rgba(220,232,255,.78);font-size:15px;font-weight:500}
+main{flex:1;display:flex;align-items:center;justify-content:center;padding:24px 20px 56px}
+.card{width:100%;max-width:440px;background:rgba(10,31,68,.55);border:1px solid rgba(140,190,255,.22);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-radius:18px;padding:36px 32px;box-shadow:0 30px 80px rgba(0,0,0,.4);animation:zUp .8s cubic-bezier(.22,.8,.24,1) both}
+.tag{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:#9CD0FF;border:1px solid rgba(140,190,255,.28);background:rgba(10,31,68,.45);border-radius:99px;padding:7px 13px;margin-bottom:18px}
+.tag i{width:8px;height:8px;border-radius:50%;background:#22C55E;box-shadow:0 0 10px #22C55E}
+h1{font-size:30px;line-height:1.15;font-weight:800;letter-spacing:-.025em;margin-bottom:10px}
+.shine{background:linear-gradient(90deg,#6FAEFF,#CFE3FF,#6FAEFF);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:zShine 5s linear infinite}
+.lead{font-size:15.5px;line-height:1.6;color:rgba(220,232,255,.75);margin-bottom:26px}
+label{display:block;font-size:13.5px;font-weight:600;color:#DCE6F5;margin-bottom:8px}
+.field{display:flex;align-items:center;background:rgba(5,15,36,.65);border:1px solid rgba(140,190,255,.28);border-radius:11px;transition:border-color .2s,box-shadow .2s}
+.field:focus-within{border-color:#4C9BFF;box-shadow:0 0 0 4px rgba(76,155,255,.18)}
+.field.err{border-color:#F87171;animation:zShake .4s}
+.field input{flex:1;min-width:0;background:transparent;border:0;outline:0;color:#fff;font:600 16px Inter,sans-serif;padding:15px 0 15px 15px}
+.field input::placeholder{color:rgba(200,220,255,.4);font-weight:500}
+.field span{padding:0 15px 0 2px;color:rgba(200,220,255,.6);font-weight:600;font-size:15px;white-space:nowrap}
+.msg{min-height:22px;font-size:13.5px;margin:8px 0 14px;color:#FCA5A5;line-height:1.45}
+.btn{position:relative;overflow:hidden;width:100%;height:52px;border:0;border-radius:11px;cursor:pointer;color:#fff;font:700 16px Inter,sans-serif;background:linear-gradient(135deg,#0F2D5C,#0B4FA8 55%,#1E6FE0);box-shadow:0 4px 14px rgba(11,79,168,.45);transition:transform .2s,box-shadow .2s;display:flex;align-items:center;justify-content:center;gap:8px}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 26px rgba(30,111,224,.5)}
+.btn::before{content:"";position:absolute;top:0;left:-100%;width:60%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.3),transparent);transform:skewX(-20deg);animation:zSweep 3.2s ease-in-out infinite}
+.help{margin-top:22px;padding-top:20px;border-top:1px solid rgba(140,190,255,.14);font-size:14px;line-height:1.6;color:rgba(220,232,255,.7)}
+.help p+p{margin-top:8px}
+footer{text-align:center;font-size:13px;color:rgba(200,220,255,.5);padding:18px}
+@media(max-width:520px){.card{padding:28px 22px}h1{font-size:26px}.back{display:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="bg" aria-hidden="true"><div class="grid"></div><div class="o1"><i></i></div><div class="o2"></div><div class="o3"></div></div>
+<div class="page">
+<header>
+  <a class="brand" href="/"><b>Z</b><span>Zenim</span></a>
+  <a class="back" href="/">← Voltar para o site</a>
+</header>
+<main>
+  <form class="card" id="f" novalidate>
+    <div class="tag"><i></i>Área do cliente</div>
+    <h1>Acesse o portal da <span class="shine">sua empresa</span></h1>
+    <p class="lead">Cada empresa tem o próprio endereço no Zenim. Digite o seu para entrar.</p>
+    <label for="e">Endereço da sua empresa</label>
+    <div class="field" id="fl"><input id="e" name="empresa" autocomplete="organization" autocapitalize="none" spellcheck="false" placeholder="suaempresa" inputmode="url" maxlength="40"><span>.zenim.me</span></div>
+    <p class="msg" id="m" role="alert"></p>
+    <button class="btn" type="submit">Entrar no portal <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+    <div class="help">
+      <p><b style="color:#DCE6F5">Não sabe o endereço?</b> Peça ao responsável pelo portal na sua empresa.</p>
+      <p>Ainda não é cliente? <a href="/#planos">Conheça os planos</a> ou <a href="https://wa.me/5564992738032?text=Ol%C3%A1!%20Quero%20conhecer%20o%20Zenim." target="_blank" rel="noopener">fale com a gente</a>.</p>
+    </div>
+  </form>
+</main>
+<footer>© 2026 Zenim</footer>
+</div>
+<script>
+(function(){
+  /* Portais ativos. Ao criar o portal de um cliente novo, acrescente o endereço aqui. */
+  var PORTAIS=['infotecsoft'];
+  var f=document.getElementById('f'),e=document.getElementById('e'),fl=document.getElementById('fl'),m=document.getElementById('m');
+  try{var last=localStorage.getItem('zenim_portal');if(last)e.value=last}catch(x){}
+  function limpa(v){return String(v||'').trim().toLowerCase().replace(/^https?:\/\//,'').replace(/\.zenim\.me.*$/,'').replace(/[\/\s].*$/,'')}
+  e.addEventListener('input',function(){fl.classList.remove('err');m.textContent=''});
+  f.addEventListener('submit',function(ev){
+    ev.preventDefault();
+    var s=limpa(e.value);
+    if(!s){erro('Digite o endereço da sua empresa.');return}
+    if(!/^[a-z0-9](?:[a-z0-9-]{0,38}[a-z0-9])?$/.test(s)||PORTAIS.indexOf(s)<0){erro('Não encontramos esse portal. Confira o endereço com o responsável da sua empresa.');return}
+    try{localStorage.setItem('zenim_portal',s)}catch(x){}
+    location.href='https://'+s+'.zenim.me/';
+  });
+  function erro(t){m.textContent=t;fl.classList.remove('err');void fl.offsetWidth;fl.classList.add('err');e.focus()}
+  if(!e.value)e.focus();
+})();
+</script>
+</body>
+</html>
