@@ -66,7 +66,7 @@ class AuthService
         $company = null;
         if ($v['doc'] === '') $e['doc'] = 'Informe o CNPJ da empresa.';
         elseif (strlen($v['doc']) !== 14 || !valid_cnpj($v['doc'])) $e['doc'] = 'CNPJ inválido. Confira os números.';
-        elseif (!($company = (new \App\Repositories\CompanyRepository())->findByCnpj($v['doc']))) $e['doc'] = 'Empresa não encontrada no portal. Confira o CNPJ ou fale com a InfotecSoft.';
+        elseif (!($company = (new \App\Repositories\CompanyRepository())->findByCnpj($v['doc']))) $e['doc'] = 'Empresa não encontrada no portal. Confira o CNPJ ou fale com o responsável pelo portal.';
         $all = $v['sys'] === 'todos';
         if (!$all && !$this->systems->exists($v['sys'])) $e['sys'] = 'Selecione o sistema que sua empresa utiliza.';
         if (!filter_var($v['email'], FILTER_VALIDATE_EMAIL) || mb_strlen($v['email']) > 150) $e['email'] = 'Informe um e-mail válido (ex.: nome@empresa.com.br).';

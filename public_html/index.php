@@ -30,5 +30,18 @@ unset($zHost, $zGitLayout);
 require dirname(__DIR__) . DIRECTORY_SEPARATOR . 'bootstrap.php';
 
 use App\Core\Route;
+use App\Core\Tenant;
+
+// Zenim multiempresa (app.zenim.me): cadastro/painel e portais com teste encerrado
+if (Tenant::multi()) {
+    if (Tenant::central() !== null) {
+        (new \App\Controllers\CentralController())->handle(Tenant::central());
+        exit;
+    }
+    if (Tenant::blocked()) {
+        \App\Controllers\CentralController::blockedPage(Tenant::current());
+        exit;
+    }
+}
 
 Route::dispatch();

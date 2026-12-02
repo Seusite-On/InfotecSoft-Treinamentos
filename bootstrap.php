@@ -49,11 +49,17 @@ if ($envDir !== null && class_exists(\Dotenv\Dotenv::class)) {
     }
 }
 
+/* Multiempresa (app.zenim.me): descobre a empresa pelo endereço antes de tudo */
+\App\Core\Tenant::boot();
+
 /* Pasta de dados (vídeos enviados, miniaturas, limites de acesso). STORAGE_PATH no .env manda;
  * senão, se o .env está fora do projeto, os dados ficam ao lado dele (fora da pasta pública). */
 $storage = getenv('STORAGE_PATH') ?: '';
 if ($storage === '') {
     $storage = ($envDir !== null && $envDir !== BASE_PATH) ? $envDir . '/storage' : BASE_PATH . '/storage';
+}
+if (\App\Core\Tenant::id() !== null) {
+    $storage = rtrim($storage, '/\\') . '/tenants/' . \App\Core\Tenant::id();   // cada empresa com a sua pasta
 }
 define('STORAGE_PATH', rtrim($storage, '/\\'));
 unset($envDir, $storage);
@@ -107,7 +113,8 @@ if (is_file($routesFile)) {
 
 if (session_status() === PHP_SESSION_NONE) {
     $isHttps = is_https();
-    session_name($isHttps ? '__Host-treinamentos_sid' : 'treinamentos_sid');
+    $sid = 'treinamentos_sid' . (\App\Core\Tenant::multi() ? '_' . (\App\Core\Tenant::id() ?? 'central') : '');
+    session_name($isHttps ? '__Host-' . $sid : $sid);
     session_set_cookie_params([
         'lifetime' => 0,
         'path' => '/',
@@ -127,4 +134,13 @@ if (session_status() === PHP_SESSION_NONE) {
         session_start();
     }
     $_SESSION['last_seen'] = time();
+    // Uma sessão nunca vale em outra empresa (mesmo copiando o cookie)
+    if (\App\Core\Tenant::multi()) {
+        $tk = \App\Core\Tenant::id() ?? 'central';
+        if (isset($_SESSION['tenant']) && $_SESSION['tenant'] !== $tk) {
+            $_SESSION = [];
+            session_regenerate_id(true);
+        }
+        $_SESSION['tenant'] = $tk;
+    }
 }

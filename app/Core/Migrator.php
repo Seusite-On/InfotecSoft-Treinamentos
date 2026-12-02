@@ -82,6 +82,9 @@ final class Migrator
         if (getenv('AUTO_MIGRATE') === '0') {
             return;
         }
+        if (Tenant::multi() && Tenant::id() === null) {
+            return; // página central: não há tabelas de empresa para atualizar
+        }
         $files = self::files();
         if ($files === []) {
             return;

@@ -31,7 +31,9 @@ class Database
         if (!isset($options[PDO::ATTR_EMULATE_PREPARES])) {
             $options[PDO::ATTR_EMULATE_PREPARES] = false;
         }
-        self::$pdo = new PDO($dsn, $cfg['username'], $cfg['password'], $options);
+        // Multiempresa: a conexão troca o nome das tabelas pelo prefixo da empresa atual
+        $class = getenv('MULTI_TENANT') === '1' ? \App\Core\TenantPDO::class : PDO::class;
+        self::$pdo = new $class($dsn, $cfg['username'], $cfg['password'], $options);
         // O banco usa o mesmo fuso do PHP (Brasília): NOW() no SQL e now() no PHP dão a mesma hora
         try { self::$pdo->exec("SET time_zone = '" . date('P') . "'"); } catch (\Throwable $e) {}
         return self::$pdo;

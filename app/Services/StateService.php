@@ -88,7 +88,7 @@ class StateService
                 'yt' => $ok && $l['video_source'] === 'youtube' ? $l['youtube_id'] : '',
                 'file' => $ok && $l['video_source'] === 'file',
                 'fname' => $ok ? ($l['file_name'] ?? '') : '', 'fsize' => $ok ? (int) ($l['file_size'] ?? 0) : 0,
-                'thumb' => $l['thumb_path'] ? '/media/thumb/' . $id . '?v=' . substr(md5((string) $l['thumb_path']), 0, 8) : '',
+                'thumb' => $l['thumb_path'] ? \App\Core\Tenant::base() . '/media/thumb/' . $id . '?v=' . substr(md5((string) $l['thumb_path']), 0, 8) : '',
                 'created' => ms($l['created_at']), 'updated' => ms($l['updated_at']), 'video_at' => ms($l['video_updated_at']),
             ];
         }, $this->lessons->all());

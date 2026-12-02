@@ -52,6 +52,16 @@ publicar-hostinger.bat/.ps1  APOSENTADO depois da mudança para o deploy por Git
 - Fluxo de uma mudança: editar → compilar o front (se mexeu) → `php tests/api_test.php` local → commit → push. Conferir `https://infotecsoft.zenim.me/api/version` (muda a cada versão do front).
 - Não usar mais o `publicar-hostinger.bat`: ele publica no formato antigo dentro de `domains/zenim.me` e desfaz a página de venda.
 
+## Zenim multiempresa (app.zenim.me) — teste grátis self-service
+- Mesmo código, ligado com `MULTI_TENANT=1` no `.env` do site `app.zenim.me` (o portal da InfotecSoft NÃO tem essa linha e funciona como sempre).
+- Endereço: `app.zenim.me/<empresa>/...`. `App\Core\Tenant::boot()` (bootstrap) lê o 1º pedaço do caminho, busca em `zenim_tenants` (tabela central, sem prefixo) e tira o pedaço do `REQUEST_URI` — as rotas continuam `/api/...`.
+- **Isolamento**: cada empresa tem as próprias tabelas no MESMO banco, com prefixo `t<id>_` (t3_users, t3_lessons...). `App\Core\TenantPDO` reescreve os nomes das tabelas de `TenantPDO::TABLES` (e das chaves `fk_...`) em todo SQL. **Tabela nova numa migração → acrescentar em `TenantPDO::TABLES`.** Sem empresa definida o prefixo é `zz_sem_empresa_` (nunca toca nas tabelas da InfotecSoft, que ficam sem prefixo no mesmo banco).
+- Sessão: cookie com nome por empresa + `$_SESSION['tenant']` conferido a cada requisição. Arquivos: `storage/tenants/<id>/`.
+- Front: `AppController::forTenant()` injeta `window.ZBASE`/`ZTENANT`, um "shim" que manda `fetch`/XHR de `/api` e `/media` para `/<empresa>/...`, troca a marca InfotecSoft pelo nome da empresa (logo vira texto) e mostra a faixa "Teste grátis: faltam X dias · Contratar". No `app.js`, a marca vem de `BRAND`.
+- Páginas centrais (`CentralController`, views em `app/Views/zenim/`): `/cadastro` (cria empresa + tabelas vazias + admin; 5 cadastros/dia por IP), `/painel` (dono: lista, "Pagou mês/ano", "+7 dias", bloquear). Senha do painel criada no 1º acesso com o `ZENIM_SETUP_CODE` do `.env`; fica só o hash em `storage/zenim_owner.json`.
+- Teste: 15 dias (`Tenant::TRIAL_DAYS`). Vencido ou bloqueado → página "Teste grátis encerrado" (HTML) / 402 (API). Dados nunca são apagados.
+- Testes: `tests/multiempresa/*.py` contra um servidor local com `MULTI_TENANT=1` na porta 8101.
+
 ## Permissões (regra: TODO recurso novo ganha a sua permissão)
 Códigos em `Gate::MAP` (coluna em `user_permissions`) e na lista `ADM_PERMS`/`USR_PERMS` do `frontend/src/app.js`:
 - Pessoas: `aprovacoes`, `usuarios`, `acessos` (últimos acessos)
