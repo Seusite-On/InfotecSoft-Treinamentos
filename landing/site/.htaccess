@@ -1,0 +1,17 @@
+Options -Indexes
+<FilesMatch "^\.">
+    Require all denied
+</FilesMatch>
+
+RewriteEngine On
+
+# Força HTTPS e tira o www
+RewriteCond %{HTTPS} off
+RewriteCond %{HTTP:X-Forwarded-Proto} !https
+RewriteRule ^ https://zenim.me%{REQUEST_URI} [L,R=301]
+RewriteCond %{HTTP_HOST} ^www\.zenim\.me$ [NC]
+RewriteRule ^ https://zenim.me%{REQUEST_URI} [L,R=301]
+
+# Tudo passa pelo index.php (página de venda em "/", o resto vai para o portal)
+RewriteCond %{REQUEST_URI} !^/index\.php$
+RewriteRule ^ index.php [L]
