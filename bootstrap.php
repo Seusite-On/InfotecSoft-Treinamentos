@@ -32,6 +32,22 @@ $envDir = null;
 foreach ([BASE_PATH, dirname(BASE_PATH)] as $d) {
     if (is_file($d . '/.env')) { $envDir = $d; break; }
 }
+/* site.env (opcional, ao lado do .env): ajustes só deste site, lidos ANTES do .env e por isso
+ * têm prioridade. Usado no app.zenim.me (MULTI_TENANT, ZENIM_SETUP_CODE, STORAGE_PATH) para não
+ * precisar mexer no .env copiado do portal. */
+if ($envDir !== null && is_file($envDir . '/site.env')) {
+    foreach (file($envDir . '/site.env', FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES) as $line) {
+        $line = trim(preg_replace('/^\xEF\xBB\xBF/', '', $line));
+        if ($line === '' || $line[0] === '#' || !str_contains($line, '=')) {
+            continue;
+        }
+        [$k, $v] = array_map('trim', explode('=', $line, 2));
+        $v = trim($v, "\"'");
+        putenv("$k=$v");
+        $_ENV[$k] = $v;
+        $_SERVER[$k] = $v;
+    }
+}
 if ($envDir !== null && class_exists(\Dotenv\Dotenv::class)) {
     \Dotenv\Dotenv::createImmutable($envDir)->safeLoad();
 } elseif ($envDir !== null) {

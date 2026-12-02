@@ -53,7 +53,7 @@ publicar-hostinger.bat/.ps1  APOSENTADO depois da mudança para o deploy por Git
 - Não usar mais o `publicar-hostinger.bat`: ele publica no formato antigo dentro de `domains/zenim.me` e desfaz a página de venda.
 
 ## Zenim multiempresa (app.zenim.me) — teste grátis self-service
-- Mesmo código, ligado com `MULTI_TENANT=1` no `.env` do site `app.zenim.me` (o portal da InfotecSoft NÃO tem essa linha e funciona como sempre).
+- Mesmo código, ligado com `MULTI_TENANT=1` no `site.env` do site `app.zenim.me` (`domains/app.zenim.me/site.env`, lido ANTES do `.env` e com prioridade; o `.env` é cópia do portal) (o portal da InfotecSoft NÃO tem essa linha e funciona como sempre).
 - Endereço: `app.zenim.me/<empresa>/...`. `App\Core\Tenant::boot()` (bootstrap) lê o 1º pedaço do caminho, busca em `zenim_tenants` (tabela central, sem prefixo) e tira o pedaço do `REQUEST_URI` — as rotas continuam `/api/...`.
 - **Isolamento**: cada empresa tem as próprias tabelas no MESMO banco, com prefixo `t<id>_` (t3_users, t3_lessons...). `App\Core\TenantPDO` reescreve os nomes das tabelas de `TenantPDO::TABLES` (e das chaves `fk_...`) em todo SQL. **Tabela nova numa migração → acrescentar em `TenantPDO::TABLES`.** Sem empresa definida o prefixo é `zz_sem_empresa_` (nunca toca nas tabelas da InfotecSoft, que ficam sem prefixo no mesmo banco).
 - Sessão: cookie com nome por empresa + `$_SESSION['tenant']` conferido a cada requisição. Arquivos: `storage/tenants/<id>/`.
